@@ -1,5 +1,8 @@
 package com.tka.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -62,5 +65,12 @@ public class CompanyService {
         dto.setLocation(company.getLocation());
         dto.setLogoUrl(company.getLogoUrl());
         return dto;
+    }
+
+    public List<CompanyResponseDTO> getAllCompanies() {
+        return companyRepository.findAll()
+                .stream()
+                .map(this::mapToCompanyResponseDTO)
+                .collect(Collectors.toList());
     }
 }

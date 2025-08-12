@@ -78,6 +78,7 @@ public class UserService {
 		dto.setPhone(user.getPhone());
 		dto.setCreatedAt(user.getCreatedAt());
 		dto.setUpdatedAt(user.getUpdatedAt());
+		System.out.println(dto);
 		return dto;
 	}
 
